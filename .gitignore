@@ -1,0 +1,4 @@
+node_modules/
+SMOKE_RESULT.json
+.env
+__pycache__/

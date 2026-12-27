@@ -1,0 +1,12 @@
+{
+  "name": "runtimefit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "smoke": "node tests/smoke.mjs RuntimeFit"
+  },
+  "dependencies": {
+    "genlayer-js": "2.2.1",
+    "viem": "2.58.13"
+  }
+}
