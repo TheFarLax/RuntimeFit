@@ -1,0 +1,147 @@
+{
+  "network": "StudioNet",
+  "chainId": 61999,
+  "contract": "RuntimeFit",
+  "sourceSHA256": "f47526e52a9392ed039765a342cb734c4afeac35b2c5b9878b9e993341d25e12",
+  "participants": {
+    "owner": "0x19B2d336a34B751E7183209a5292785A766a7e01",
+    "submitter": "0x7A075bD122AF80aBa12cF28E3EE933A2584c7b85"
+  },
+  "transactions": {
+    "deploy": {
+      "hash": "0xf4c5feb5c8cfcfe3eb4019a9d529c7002fd482c216653e11ac39b23fcf01b8cd",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "successful": true
+    },
+    "register": {
+      "hash": "0xdc043a047727cbe375083319c1017ec31a0af2cfac783fef8e2e7f4c6b926d5a",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "successful": true
+    },
+    "good_submit": {
+      "hash": "0x619e50ce555969edb20624bab4f91246faa51d8165b04137bec2d721511211b0",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "successful": true
+    },
+    "good_review": {
+      "hash": "0x41c028b1730c17cd4643690ceadcc6ea9ae6543abe5eee32e29280cdd9b43ae7",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "successful": true
+    },
+    "good_approve": {
+      "hash": "0x537d67b389516f9fb968f478ea40abbbfc7e90e12492430feb9322ab5274aee4",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "successful": true
+    },
+    "bad_submit": {
+      "hash": "0x3a311ccad9e375fd1b70fb3e5cffb73af89f8d0fb8ea455d207036b1691ce0b8",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "successful": true
+    },
+    "bad_review": {
+      "hash": "0xe00edd6fdf88751a298f97b7305fd8cdd2cd5fbee45c84e8292a9af926ae89cf",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "successful": true
+    },
+    "bad_approval_rejected": {
+      "hash": "0xff8ea302b82b5018d7211c088d2917cca8f5dc33fc4f4397e6a50e7827b1ae7f",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_ERROR",
+      "successful": false
+    }
+  },
+  "checks": {
+    "schema": [
+      "approve_release",
+      "evaluate_release",
+      "get_policy",
+      "get_review",
+      "info",
+      "publish_policy",
+      "submit_release"
+    ],
+    "info": "RuntimeFit v1: evidence-based runtime compatibility gate",
+    "sourceMatches": true,
+    "good": {
+      "evidence": [
+        "Release test on Ubuntu 24.04 CPU only: all smoke tests passed, GPU not required."
+      ],
+      "labels": [
+        "supported"
+      ],
+      "policy": "linux-runtime",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "state": "eligible"
+    },
+    "approval": {
+      "evidence": [
+        "Release test on Ubuntu 24.04 CPU only: all smoke tests passed, GPU not required."
+      ],
+      "labels": [
+        "supported"
+      ],
+      "policy": "linux-runtime",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "state": "approved"
+    },
+    "bad": {
+      "evidence": [
+        "Release test on Ubuntu 24.04: startup fails without an NVIDIA GPU."
+      ],
+      "labels": [
+        "conflict"
+      ],
+      "policy": "linux-runtime",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "state": "blocked"
+    },
+    "rejectedApproval": {
+      "evidence": [
+        "Release test on Ubuntu 24.04: startup fails without an NVIDIA GPU."
+      ],
+      "labels": [
+        "conflict"
+      ],
+      "policy": "linux-runtime",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "state": "blocked"
+    }
+  },
+  "address": "0xB1369C82422e8409ff690236e3F63999f5fED867",
+  "explorer": "https://explorer-studio.genlayer.com/address/0xB1369C82422e8409ff690236e3F63999f5fED867",
+  "completed": true,
+  "consensusVoteSummary": {
+    "good_review": {
+      "hash": "0x41c028b1730c17cd4643690ceadcc6ea9ae6543abe5eee32e29280cdd9b43ae7",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "leaderOnly": false,
+      "votes": {
+        "idle": 2,
+        "agree": 3
+      }
+    },
+    "bad_review": {
+      "hash": "0xe00edd6fdf88751a298f97b7305fd8cdd2cd5fbee45c84e8292a9af926ae89cf",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "leaderOnly": false,
+      "votes": {
+        "idle": 2,
+        "agree": 3
+      }
+    }
+  },
+  "localLogicTests": {
+    "passed": 10,
+    "total": 10,
+    "mode": "host-side test doubles, not GenVM"
+  }
+}
