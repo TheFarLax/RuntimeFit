@@ -23,3 +23,6 @@ Source: [contracts/runtimefit.py](contracts/runtimefit.py). [GenLayer equivalenc
 
 ## Reproduce
 Install Node.js 22+ and run `npm install`, then `npm run smoke`. This deploys a **new** contract on StudioNet and uses newly generated disposable funded test accounts. The script writes its result to `SMOKE_RESULT.json`, does not save or print private keys, and checks the chain ID and per-transaction test fee before writing. No mainnet funds are used. If StudioNet cannot finalize a transaction, the run stops without claiming success.
+
+## Host-side regression checks
+Run `python tests/test_logic.py -v` (Python 3.10+). Ten tests simulate independent leader/validator results and verify authorization, immutability, disagreement, uncertainty and approval gates. These are test doubles, not GenVM execution. The separate StudioNet evidence records real network results.
